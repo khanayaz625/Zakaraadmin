@@ -12,7 +12,7 @@
 	<!-- Google Fonts -->
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
 
 	<style>
 		/* ==========================================================================
@@ -3045,6 +3045,791 @@
 				border-bottom: 1.5px solid var(--border-line);
 			}
 		}
+		/* ==========================================================================
+		   NIXTIO-INSPIRED MODERN BENTO PRODUCT DASHBOARD THEME
+		   ========================================================================== */
+		:root {
+			--nixtio-canvas: #E8ECE9;
+			--nixtio-shell: #F6F7F8;
+			--nixtio-dark: #141416;
+			--nixtio-dark-soft: #222226;
+			--nixtio-lime: #E5F77D;
+			--nixtio-lime-hover: #D9EE62;
+			--nixtio-card: #FFFFFF;
+			--nixtio-muted-card: #ECEEEF;
+			--nixtio-border: #E4E6E8;
+			--nixtio-text: #141416;
+			--nixtio-text-muted: #71717A;
+			--font-heading: 'Plus Jakarta Sans', 'Poppins', sans-serif;
+			--font-body: 'Plus Jakarta Sans', 'Roboto', sans-serif;
+		}
+
+		#dashboardView {
+			background: var(--nixtio-canvas);
+			padding: 14px;
+			gap: 16px;
+			align-items: stretch;
+		}
+
+		/* Floating Dark Rail Sidebar */
+		#dashboardView .admin-sidebar {
+			width: 74px;
+			background: var(--nixtio-dark);
+			border-radius: 26px;
+			height: calc(100vh - 28px);
+			top: 14px;
+			border-right: none;
+			box-shadow: 0 20px 45px rgba(20, 20, 22, 0.16);
+			align-items: center;
+			padding: 16px 0;
+			overflow: visible;
+		}
+
+		#dashboardView .admin-sidebar.expanded {
+			width: 248px;
+			align-items: stretch;
+			padding: 16px 12px;
+		}
+
+		#dashboardView .sidebar-brand {
+			padding: 4px 0 18px;
+			border-bottom: none;
+			min-height: auto;
+			justify-content: center;
+		}
+
+		#dashboardView .admin-sidebar.expanded .sidebar-brand {
+			padding: 4px 6px 18px;
+			justify-content: space-between;
+		}
+
+		#dashboardView .sidebar-brand img {
+			width: 40px;
+			height: 40px;
+			border-radius: 50%;
+			padding: 3px;
+			background: #222226;
+			border: 1.5px solid rgba(255, 255, 255, 0.16);
+		}
+
+		#dashboardView .admin-sidebar:not(.expanded) .sidebar-brand-text,
+		#dashboardView .admin-sidebar:not(.expanded) .sidebar-collapse-toggle,
+		#dashboardView .admin-sidebar:not(.expanded) .nav-section-title,
+		#dashboardView .admin-sidebar:not(.expanded) .nav-link span,
+		#dashboardView .admin-sidebar:not(.expanded) .nav-badge,
+		#dashboardView .admin-sidebar:not(.expanded) .user-details {
+			display: none;
+		}
+
+		#dashboardView .sidebar-nav {
+			padding: 8px 0;
+			gap: 8px;
+			align-items: center;
+			overflow: visible;
+		}
+
+		#dashboardView .admin-sidebar.expanded .sidebar-nav {
+			align-items: stretch;
+		}
+
+		#dashboardView .nav-link {
+			width: 44px;
+			height: 44px;
+			padding: 0;
+			justify-content: center;
+			border-radius: 14px;
+			color: #8E8E93;
+			border-left: none !important;
+		}
+
+		#dashboardView .admin-sidebar.expanded .nav-link {
+			width: 100%;
+			height: auto;
+			padding: 10px 14px;
+			justify-content: flex-start;
+		}
+
+		#dashboardView .nav-link:hover {
+			color: #FFFFFF;
+			background: rgba(255, 255, 255, 0.1);
+		}
+
+		#dashboardView .nav-link.active {
+			color: #FFFFFF;
+			background: rgba(255, 255, 255, 0.16);
+			box-shadow: none;
+		}
+
+		#dashboardView .admin-sidebar:not(.expanded) .nav-link[data-tooltip]:hover::after,
+		#dashboardView .admin-sidebar:not(.expanded) .user-profile[data-tooltip]:hover::after,
+		#dashboardView .admin-sidebar:not(.expanded) .btn-logout[data-tooltip]:hover::after {
+			content: attr(data-tooltip);
+			position: absolute;
+			left: calc(100% + 14px);
+			top: 50%;
+			transform: translateY(-50%);
+			background: var(--nixtio-dark);
+			color: #FFFFFF;
+			border: 1px solid rgba(255, 255, 255, 0.12);
+			box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+			font-size: 0.78rem;
+			font-weight: 500;
+			padding: 6px 12px;
+			border-radius: 10px;
+			white-space: nowrap;
+			z-index: 99999;
+			pointer-events: none;
+		}
+
+		#dashboardView .sidebar-footer {
+			background: transparent;
+			border-top: 1px solid rgba(255, 255, 255, 0.08);
+			padding: 14px 0 4px;
+			flex-direction: column;
+			gap: 12px;
+			justify-content: center;
+		}
+
+		#dashboardView .admin-sidebar.expanded .sidebar-footer {
+			flex-direction: row;
+			justify-content: space-between;
+			padding: 14px 8px 4px;
+		}
+
+		#dashboardView .user-avatar {
+			background: var(--nixtio-lime);
+			color: var(--nixtio-dark);
+			border: none;
+			font-weight: 700;
+		}
+
+		/* Main Shell Container */
+		#dashboardView .admin-main {
+			background: var(--nixtio-shell);
+			border-radius: 28px;
+			min-height: calc(100vh - 28px);
+			box-shadow: 0 12px 40px rgba(20, 20, 22, 0.05);
+			overflow: hidden;
+		}
+
+		/* Hero Header */
+		.nixtio-hero-header {
+			padding: 26px 32px 14px;
+			display: flex;
+			align-items: flex-start;
+			justify-content: space-between;
+			gap: 20px;
+			flex-wrap: wrap;
+		}
+
+		.nixtio-hero-title {
+			font-family: var(--font-heading);
+			font-size: 2.1rem;
+			font-weight: 600;
+			color: var(--nixtio-text);
+			letter-spacing: -0.03em;
+			line-height: 1.18;
+			max-width: 520px;
+		}
+
+		.hero-inline-badge {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			width: 34px;
+			height: 34px;
+			border-radius: 50%;
+			background: #EAECEF;
+			vertical-align: middle;
+			margin: 0 4px;
+			font-size: 1rem;
+		}
+
+		.hero-inline-badge.lime {
+			background: var(--nixtio-lime);
+		}
+
+		.nixtio-header-actions {
+			display: flex;
+			align-items: center;
+			gap: 10px;
+			flex-wrap: wrap;
+		}
+
+		.nixtio-icon-btn {
+			width: 42px;
+			height: 42px;
+			border-radius: 50%;
+			background: #FFFFFF;
+			border: 1px solid var(--nixtio-border);
+			color: var(--nixtio-text);
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			transition: var(--transition);
+		}
+
+		.nixtio-icon-btn:hover {
+			background: #F1F2F4;
+			transform: translateY(-1px);
+		}
+
+		.nixtio-primary-pill-btn {
+			background: var(--nixtio-dark);
+			color: #FFFFFF;
+			font-weight: 600;
+			font-size: 0.86rem;
+			padding: 11px 20px;
+			border-radius: 9999px;
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+			box-shadow: 0 6px 18px rgba(20, 20, 22, 0.14);
+		}
+
+		.nixtio-primary-pill-btn:hover {
+			background: #27272A;
+			transform: translateY(-1px);
+		}
+
+		.nixtio-status-pill {
+			display: inline-flex;
+			align-items: center;
+			gap: 7px;
+			padding: 7px 14px;
+			border-radius: 9999px;
+			background: #FFFFFF;
+			border: 1px solid var(--nixtio-border);
+			font-size: 0.78rem;
+			font-weight: 500;
+			color: var(--nixtio-text-muted);
+		}
+
+		/* Horizontal Pill Tabs */
+		.nixtio-pill-tabs {
+			padding: 6px 32px 18px;
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			flex-wrap: wrap;
+		}
+
+		.nixtio-pill-tab {
+			padding: 9px 18px;
+			border-radius: 9999px;
+			background: #FFFFFF;
+			color: #3F3F46;
+			border: 1px solid var(--nixtio-border);
+			font-size: 0.82rem;
+			font-weight: 500;
+			transition: var(--transition);
+		}
+
+		.nixtio-pill-tab:hover {
+			border-color: #A1A1AA;
+			color: var(--nixtio-dark);
+		}
+
+		.nixtio-pill-tab.active {
+			background: var(--nixtio-dark);
+			color: #FFFFFF;
+			border-color: var(--nixtio-dark);
+			font-weight: 600;
+		}
+
+		/* Bento Workspace Grid */
+		#dashboardView .admin-content {
+			padding: 0 32px 32px;
+			gap: 20px;
+		}
+
+		.bento-workspace {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) 290px;
+			gap: 20px;
+			align-items: start;
+		}
+
+		.bento-main-col {
+			display: flex;
+			flex-direction: column;
+			gap: 20px;
+			min-width: 0;
+		}
+
+		.bento-top-cards {
+			display: grid;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: 16px;
+		}
+
+		.bento-card {
+			border-radius: 22px;
+			padding: 20px;
+			display: flex;
+			flex-direction: column;
+			justify-content: space-between;
+			min-height: 176px;
+			position: relative;
+			overflow: hidden;
+			transition: var(--transition);
+		}
+
+		.bento-card:hover {
+			transform: translateY(-2px);
+		}
+
+		.bento-card-gray {
+			background: var(--nixtio-muted-card);
+			color: var(--nixtio-text);
+		}
+
+		.bento-card-lime {
+			background: var(--nixtio-lime);
+			color: var(--nixtio-text);
+		}
+
+		.bento-card-dark {
+			background: radial-gradient(circle at 85% 30%, #2E322D 0%, #141416 70%);
+			color: #FFFFFF;
+			padding: 22px;
+		}
+
+		.bento-card-head {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			font-size: 0.84rem;
+			font-weight: 600;
+			color: inherit;
+		}
+
+		.bento-card-head-left {
+			display: flex;
+			align-items: center;
+			gap: 8px;
+		}
+
+		.bento-card-metric {
+			display: flex;
+			align-items: baseline;
+			gap: 6px;
+			margin: 14px 0 14px;
+			flex-wrap: wrap;
+		}
+
+		.bento-big-num {
+			font-family: var(--font-heading);
+			font-size: 2.35rem;
+			font-weight: 600;
+			letter-spacing: -0.04em;
+			line-height: 1;
+		}
+
+		.bento-denom {
+			font-size: 0.82rem;
+			color: var(--nixtio-text-muted);
+			font-weight: 500;
+		}
+
+		.bento-pct-badge {
+			font-size: 0.72rem;
+			font-weight: 700;
+			padding: 3px 9px;
+			border-radius: 9999px;
+			background: var(--nixtio-lime);
+			color: var(--nixtio-dark);
+			margin-left: 4px;
+		}
+
+		.bento-card-lime .bento-pct-badge {
+			background: #FFFFFF;
+		}
+
+		/* Vertical Pill Meter */
+		.pill-meter-row {
+			display: flex;
+			align-items: center;
+			gap: 6px;
+		}
+
+		.pill-meter-bar {
+			flex: 1;
+			height: 36px;
+			border-radius: 10px;
+			background: var(--nixtio-dark);
+			transition: transform 0.2s ease;
+		}
+
+		.pill-meter-bar.empty {
+			background: transparent;
+			border: 1.5px dashed rgba(20, 20, 22, 0.25);
+		}
+
+		.bento-promo-title {
+			font-family: var(--font-heading);
+			font-size: 1.15rem;
+			font-weight: 600;
+			line-height: 1.28;
+			max-width: 190px;
+		}
+
+		.bento-promo-btn {
+			background: #FFFFFF;
+			color: var(--nixtio-dark);
+			font-size: 0.82rem;
+			font-weight: 600;
+			padding: 10px 18px;
+			border-radius: 9999px;
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			gap: 8px;
+			margin-top: 14px;
+			width: 100%;
+		}
+
+		.bento-promo-btn:hover {
+			background: var(--nixtio-lime);
+		}
+
+		/* Statistics Capsule Chart Card */
+		.stats-card {
+			background: var(--nixtio-card);
+			border-radius: 22px;
+			padding: 22px 24px;
+			border: 1px solid var(--nixtio-border);
+		}
+
+		.stats-card-header {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 12px;
+			flex-wrap: wrap;
+			margin-bottom: 18px;
+		}
+
+		.stats-title-group {
+			display: flex;
+			align-items: center;
+			gap: 18px;
+			flex-wrap: wrap;
+		}
+
+		.stats-title-group h3 {
+			font-family: var(--font-heading);
+			font-size: 1.05rem;
+			font-weight: 600;
+			color: var(--nixtio-text);
+			display: flex;
+			align-items: center;
+			gap: 8px;
+		}
+
+		.stats-legend {
+			display: flex;
+			align-items: center;
+			gap: 14px;
+			font-size: 0.78rem;
+			color: var(--nixtio-text-muted);
+			font-weight: 500;
+		}
+
+		.legend-dot {
+			display: inline-block;
+			width: 8px;
+			height: 8px;
+			border-radius: 50%;
+			margin-right: 5px;
+		}
+
+		.capsule-chart-wrap {
+			display: grid;
+			grid-template-columns: repeat(7, minmax(0, 1fr));
+			gap: 12px;
+			align-items: end;
+			height: 190px;
+			padding: 18px 8px 4px;
+			border-top: 1px dashed #ECEEEF;
+		}
+
+		.capsule-col {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			gap: 8px;
+			height: 100%;
+			justify-content: flex-end;
+			position: relative;
+			cursor: pointer;
+		}
+
+		.capsule-track {
+			width: 28px;
+			height: 138px;
+			border-radius: 9999px;
+			background: #F4F5F6;
+			display: flex;
+			flex-direction: column;
+			justify-content: flex-end;
+			overflow: hidden;
+			position: relative;
+			padding: 2px;
+		}
+
+		.capsule-seg-dark {
+			width: 100%;
+			background: var(--nixtio-dark);
+			border-radius: 9999px 9999px 4px 4px;
+			position: relative;
+			display: flex;
+			justify-content: center;
+			padding-top: 5px;
+			transition: height 0.35s ease;
+		}
+
+		.capsule-seg-dark::after {
+			content: '';
+			width: 5px;
+			height: 5px;
+			border-radius: 50%;
+			background: #FFFFFF;
+		}
+
+		.capsule-seg-lime {
+			width: 100%;
+			background: var(--nixtio-lime);
+			border-radius: 4px 4px 9999px 9999px;
+			position: relative;
+			display: flex;
+			justify-content: center;
+			padding-top: 5px;
+			margin-top: 2px;
+			transition: height 0.35s ease;
+		}
+
+		.capsule-seg-lime::after {
+			content: '';
+			width: 5px;
+			height: 5px;
+			border-radius: 50%;
+			background: var(--nixtio-dark);
+		}
+
+		.capsule-label {
+			font-size: 0.72rem;
+			font-weight: 500;
+			color: var(--nixtio-text-muted);
+			text-align: center;
+			max-width: 76px;
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
+
+		.capsule-tooltip {
+			position: absolute;
+			top: -4px;
+			background: var(--nixtio-dark);
+			color: #FFFFFF;
+			font-size: 0.68rem;
+			font-weight: 600;
+			padding: 2px 7px;
+			border-radius: 9999px;
+			opacity: 0;
+			transform: translateY(4px);
+			transition: all 0.2s ease;
+			pointer-events: none;
+			white-space: nowrap;
+			z-index: 5;
+		}
+
+		.capsule-col:hover .capsule-tooltip,
+		.capsule-col.highlight .capsule-tooltip {
+			opacity: 1;
+			transform: translateY(0);
+		}
+
+		/* Right Rail */
+		.bento-right-rail {
+			display: flex;
+			flex-direction: column;
+			gap: 14px;
+		}
+
+		.rail-mini-grid {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 12px;
+		}
+
+		.rail-mini-card {
+			background: #FFFFFF;
+			border: 1px solid var(--nixtio-border);
+			border-radius: 20px;
+			padding: 16px;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			text-align: center;
+			gap: 6px;
+			transition: var(--transition);
+		}
+
+		.rail-mini-card:hover {
+			transform: translateY(-2px);
+			border-color: #D4D4D8;
+		}
+
+		.rail-mini-icon {
+			width: 36px;
+			height: 36px;
+			border-radius: 12px;
+			background: #F4F5F6;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 1rem;
+		}
+
+		.rail-mini-val {
+			font-family: var(--font-heading);
+			font-size: 1.35rem;
+			font-weight: 700;
+			color: var(--nixtio-text);
+			line-height: 1.1;
+		}
+
+		.rail-mini-label {
+			font-size: 0.78rem;
+			font-weight: 500;
+			color: var(--nixtio-text-muted);
+		}
+
+		.rail-action-card {
+			background: #FFFFFF;
+			border: 1px solid var(--nixtio-border);
+			border-radius: 20px;
+			padding: 16px 18px;
+			display: flex;
+			flex-direction: column;
+			gap: 8px;
+			position: relative;
+			transition: var(--transition);
+			cursor: pointer;
+			text-align: left;
+		}
+
+		.rail-action-card:hover {
+			transform: translateY(-2px);
+			border-color: #A1A1AA;
+			box-shadow: 0 8px 22px rgba(20, 20, 22, 0.05);
+		}
+
+		.rail-action-top {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+		}
+
+		.rail-action-icon {
+			width: 34px;
+			height: 34px;
+			border-radius: 10px;
+			background: #F4F5F6;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			color: var(--nixtio-dark);
+		}
+
+		.rail-action-arrow {
+			color: var(--nixtio-text-muted);
+			font-size: 1rem;
+		}
+
+		.rail-action-title {
+			font-family: var(--font-heading);
+			font-size: 0.92rem;
+			font-weight: 600;
+			color: var(--nixtio-text);
+		}
+
+		.rail-action-desc {
+			font-size: 0.76rem;
+			color: var(--nixtio-text-muted);
+			line-height: 1.35;
+		}
+
+		/* Modernize Catalog Panel inside Bento */
+		#dashboardView .catalog-panel {
+			border-radius: 22px;
+			border: 1px solid var(--nixtio-border);
+			box-shadow: none;
+		}
+
+		#dashboardView .btn-gold {
+			background: var(--nixtio-dark);
+			color: #FFFFFF;
+			border-radius: 9999px;
+			box-shadow: none;
+		}
+
+		#dashboardView .btn-gold:hover {
+			background: #27272A;
+		}
+
+		#dashboardView .btn-subtle {
+			border-radius: 9999px;
+			background: #FFFFFF;
+			border: 1px solid var(--nixtio-border);
+		}
+
+		@media (max-width: 1180px) {
+			.bento-workspace {
+				grid-template-columns: 1fr;
+			}
+			.bento-right-rail {
+				display: grid;
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+			}
+		}
+
+		@media (max-width: 820px) {
+			#dashboardView {
+				padding: 8px;
+				flex-direction: column;
+			}
+			#dashboardView .admin-sidebar {
+				width: 100%;
+				height: auto;
+				flex-direction: row;
+				padding: 10px 14px;
+				border-radius: 18px;
+			}
+			#dashboardView .sidebar-nav {
+				flex-direction: row;
+				padding: 0;
+			}
+			#dashboardView .sidebar-footer {
+				flex-direction: row;
+				border-top: none;
+				padding: 0;
+			}
+			.bento-top-cards {
+				grid-template-columns: 1fr;
+			}
+			.bento-right-rail {
+				grid-template-columns: 1fr;
+			}
+			.nixtio-hero-header,
+			.nixtio-pill-tabs,
+			#dashboardView .admin-content {
+				padding-left: 16px;
+				padding-right: 16px;
+			}
+		}
 	</style>
 </head>
 <body>
@@ -3145,17 +3930,17 @@
 	     ========================================================================== -->
 	<section id="dashboardView" class="view-screen">
 		
-		<!-- Left Sidebar Navigation -->
+		<!-- Left Dark Icon Rail Sidebar -->
 		<aside class="admin-sidebar" id="adminSidebar">
 			<div class="sidebar-brand">
-				<div class="brand-info-wrap" onclick="if(document.getElementById('adminSidebar').classList.contains('collapsed')) toggleSidebarCollapse();" style="display: flex; align-items: center; gap: 12px; cursor: pointer;" title="Zakara International">
+				<div class="brand-info-wrap" onclick="toggleSidebarExpand();" style="display: flex; align-items: center; gap: 12px; cursor: pointer;" title="Zakara Bags Admin (Click to expand/collapse)">
 					<img src="https://www.zakarabags.com/wp-content/uploads/2019/07/cropped-Zakara-Logo-192x192.png" alt="Zakara International" />
 					<div class="sidebar-brand-text">
 						Zakara Bags
-						<span>Admin Catalog</span>
+						<span>Product Catalog</span>
 					</div>
 				</div>
-				<button type="button" class="sidebar-collapse-toggle" id="sidebarCollapseBtn" onclick="toggleSidebarCollapse()" title="Collapse sidebar to icons only">
+				<button type="button" class="sidebar-collapse-toggle" id="sidebarCollapseBtn" onclick="toggleSidebarExpand()" title="Collapse sidebar to icons only">
 					<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
 						<polyline points="15 18 9 12 15 6"></polyline>
 					</svg>
@@ -3163,80 +3948,52 @@
 			</div>
 
 			<nav class="sidebar-nav">
-				<span class="nav-section-title">Catalog</span>
-				<a href="#" class="nav-link active" id="navLinkProducts" onclick="switchMainSection('products'); return false;" data-tooltip="All Products">
+				<span class="nav-section-title">Products</span>
+				<a href="#" class="nav-link active" id="navLinkProducts" onclick="setProductQuickTab('all'); return false;" data-tooltip="All Products">
 					<svg viewBox="0 0 24 24"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
 					<span>All Products</span>
 					<span class="nav-badge" id="sidebarProductCount">34</span>
 				</a>
-				<a href="#" class="nav-link" onclick="openProductModal('new'); return false;" data-tooltip="+ Add Product">
+				<a href="#" class="nav-link" onclick="openProductModal('new'); return false;" data-tooltip="Add New Product">
 					<svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
 					<span>+ Add Product</span>
 				</a>
-
-				<span class="nav-section-title">Editorial &amp; Blog</span>
-				<a href="#" class="nav-link" id="navLinkBlog" onclick="switchMainSection('blog'); setBlogStatusFilter('all'); return false;" data-tooltip="All Blog Posts">
-					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
-					<span>All Blog Posts</span>
-					<span class="nav-badge" id="sidebarBlogCount" style="background: var(--pantone-cocoa); color: #fff;">19</span>
-				</a>
-				<a href="#" class="nav-link" id="navLinkBlogPub" onclick="switchMainSection('blog'); setBlogStatusFilter('publish'); return false;" data-tooltip="Published Articles" style="padding-left: 28px; font-size: 0.84rem;">
-					<span style="color: var(--success); font-weight: bold; margin-right: 4px;">●</span>
-					<span>Published Articles</span>
-					<span class="nav-badge" id="sidebarBlogPubCount" style="background: var(--success-bg); color: var(--success); border: 1px solid rgba(46,125,50,0.3);">18</span>
-				</a>
-				<a href="#" class="nav-link" id="navLinkBlogDraft" onclick="switchMainSection('blog'); setBlogStatusFilter('draft'); return false;" data-tooltip="Draft Articles" style="padding-left: 28px; font-size: 0.84rem;">
-					<span style="color: var(--warning); font-weight: bold; margin-right: 4px;">○</span>
-					<span>Draft Articles</span>
-					<span class="nav-badge" id="sidebarBlogDraftCount" style="background: var(--warning-bg); color: var(--warning); border: 1px solid rgba(230,81,0,0.3);">1</span>
-				</a>
-				<a href="#" class="nav-link" onclick="openBlogPostModal('new'); return false;" data-tooltip="+ New Blog Post">
-					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line><circle cx="12" cy="12" r="10"></circle></svg>
-					<span>+ New Blog Post</span>
+				<a href="#" class="nav-link" onclick="syncProductsFromWP(true); return false;" data-tooltip="Sync WooCommerce">
+					<svg viewBox="0 0 24 24"><path d="M23 4v6h-6"></path><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+					<span>Sync from WP</span>
 				</a>
 
-				<span class="nav-section-title">Live Website Pages</span>
-				<a href="Toiletary.html" target="_blank" class="nav-link" data-tooltip="Toiletry Bags Page ↗" title="Open Toiletry Bags live catalogue">
+				<span class="nav-section-title">Storefront</span>
+				<a href="Toiletary.html" target="_blank" class="nav-link" data-tooltip="Toiletry Bags Page ↗">
 					<svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
-					<span>Toiletry Bags Page ↗</span>
+					<span>Toiletry Bags ↗</span>
 				</a>
-				<a href="wallets.html" target="_blank" class="nav-link" data-tooltip="Wallets Page ↗" title="Open Wallets live catalogue">
+				<a href="wallets.html" target="_blank" class="nav-link" data-tooltip="Wallets Page ↗">
 					<svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="M16 12h4"></path></svg>
 					<span>Wallets Page ↗</span>
 				</a>
-				<a href="https://www.zakarabags.com/shop-3/" target="_blank" class="nav-link" data-tooltip="Live Shop (/shop-3/) ↗" title="Open real live /shop-3/ page">
+				<a href="https://www.zakarabags.com/shop-3/" target="_blank" class="nav-link" data-tooltip="Live Shop (/shop-3/) ↗">
 					<svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-					<span>Live Shop (/shop-3/) ↗</span>
-				</a>
-				<a href="https://www.zakarabags.com/product/ladies-soft-leather-handbag/" target="_blank" class="nav-link" data-tooltip="Sample Product Page ↗" title="Open live single product page">
-					<svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
-					<span>Sample Product Page ↗</span>
-				</a>
-				<a href="https://www.zakarabags.com/wp-admin/edit.php?post_type=product" target="_blank" class="nav-link" data-tooltip="WP Admin Products ↗">
-					<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
-					<span>WP Admin Products ↗</span>
+					<span>Live Shop ↗</span>
 				</a>
 
 				<span class="nav-section-title">System</span>
-				<a href="#" class="nav-link" id="navChangeCredentials" onclick="openCredentialsModal()" data-tooltip="Change Credentials">
+				<a href="#" class="nav-link" id="navChangeCredentials" onclick="openCredentialsModal(); return false;" data-tooltip="Security & Credentials">
 					<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-					<span>Change Credentials</span>
+					<span>Credentials</span>
 				</a>
-				<a href="#" class="nav-link" onclick="openSettingsModal()" data-tooltip="WP API Settings">
+				<a href="#" class="nav-link" onclick="openSettingsModal(); return false;" data-tooltip="WP API Settings">
 					<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
-					<span>WP API Settings</span>
+					<span>API Settings</span>
 				</a>
 			</nav>
 
 			<div class="sidebar-footer">
-				<div class="user-profile" onclick="openCredentialsModal()" style="cursor: pointer;" data-tooltip="Admin Profile (Click to edit)" title="Manage Admin ID &amp; Password">
+				<div class="user-profile" onclick="openCredentialsModal()" style="cursor: pointer;" data-tooltip="Admin Profile" title="Manage Admin ID &amp; Password">
 					<div class="user-avatar" id="sidebarAvatar">A</div>
 					<div class="user-details">
 						<div class="user-name" id="sidebarUserName">Admin</div>
-						<div class="user-role" style="display:flex; align-items:center; gap:4px;">
-							<span>Administrator</span>
-							<span style="font-size: 0.72rem; color: var(--pantone-gold); font-weight:600;">• Edit</span>
-						</div>
+						<div class="user-role">Administrator</div>
 					</div>
 				</div>
 				<button class="btn-logout" data-tooltip="Sign out" title="Sign out" onclick="handleLogout()">
@@ -3245,308 +4002,257 @@
 			</div>
 		</aside>
 
-		<!-- Main Administrative Area -->
+		<!-- Main Administrative Shell -->
 		<div class="admin-main">
 			
-			<!-- Topbar -->
-			<header class="admin-topbar">
-				<div class="topbar-left">
-					<button type="button" class="topbar-toggle-sidebar-btn" id="topbarSidebarToggle" onclick="toggleSidebarCollapse()" title="Toggle Sidebar (Expand / Collapse to icons)">
-						<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-							<rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-							<line x1="9" y1="3" x2="9" y2="21"></line>
-						</svg>
-					</button>
-
-					<div class="sync-status-indicator">
-						<span class="pulse-dot"></span>
-						<span id="topbarSyncStatus">Connected: WooCommerce REST API (34 Products)</span>
-					</div>
+			<!-- Editorial Hero Header -->
+			<header class="nixtio-hero-header">
+				<div>
+					<h1 class="nixtio-hero-title">
+						Managing <span class="hero-inline-badge">👜</span> Your Products<br />
+						and <span class="hero-inline-badge lime">✨</span> Catalog
+					</h1>
 				</div>
 
-				<div class="topbar-right">
-					<a href="https://www.zakarabags.com/shop-3/" target="_blank" class="btn-subtle" title="View live /shop-3/ page">
-						<span>🛍️ View /shop-3/ ↗</span>
-					</a>
+				<div class="nixtio-header-actions">
+					<div class="nixtio-status-pill">
+						<span class="pulse-dot"></span>
+						<span id="topbarSyncStatus">Connected: WooCommerce REST API</span>
+					</div>
 
-					<button class="btn-subtle" onclick="syncProductsFromWP(true)">
-						<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6"></path><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
-						<span>Sync from WP</span>
+					<button type="button" class="nixtio-icon-btn" onclick="syncProductsFromWP(true)" title="Sync Products from WordPress">
+						<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6"></path><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
 					</button>
 
-					<button class="btn-gold" onclick="openProductModal('new')">
-						<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-						<span>Add Product</span>
+					<button type="button" class="nixtio-icon-btn" onclick="openSettingsModal()" title="WP API Settings">
+						<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+					</button>
+
+					<button type="button" class="nixtio-primary-pill-btn" onclick="openProductModal('new')">
+						<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+						<span>Create a New Product</span>
 					</button>
 				</div>
 			</header>
 
+			<!-- Horizontal Pill Navigation Tabs (Product-Only) -->
+			<div class="nixtio-pill-tabs" id="nixtioPillTabs">
+				<button type="button" class="nixtio-pill-tab active" data-tab="all" onclick="setProductQuickTab('all')">All Products</button>
+				<button type="button" class="nixtio-pill-tab" data-tab="publish" onclick="setProductQuickTab('publish')">Published</button>
+				<button type="button" class="nixtio-pill-tab" data-tab="draft" onclick="setProductQuickTab('draft')">Drafts</button>
+				<button type="button" class="nixtio-pill-tab" data-tab="instock" onclick="setProductQuickTab('instock')">In Stock</button>
+				<button type="button" class="nixtio-pill-tab" data-tab="outofstock" onclick="setProductQuickTab('outofstock')">Out of Stock</button>
+				<button type="button" class="nixtio-pill-tab" data-tab="backup" onclick="downloadCatalogBackup()">Export Backup</button>
+				<button type="button" class="nixtio-pill-tab" data-tab="settings" onclick="openSettingsModal()">WP API</button>
+				<button type="button" class="nixtio-pill-tab" data-tab="security" onclick="openCredentialsModal()">Security</button>
+			</div>
+
 			<!-- Workspace Body -->
 			<main class="admin-content">
-				
-				<!-- SECTION 1: E-COMMERCE PRODUCTS CATALOG -->
 				<div id="sectionProducts" class="admin-section-pane active">
-					<!-- Stats Overview Cards -->
-					<section class="kpi-grid">
-					<div class="kpi-card">
-						<div class="kpi-info">
-							<h3>Total Products</h3>
-							<div class="kpi-value" id="kpiTotalProducts">34</div>
-							<div class="kpi-sub">Live on /shop-3/</div>
-						</div>
-						<div class="kpi-icon">👜</div>
-					</div>
-
-					<div class="kpi-card">
-						<div class="kpi-info">
-							<h3>Published &amp; Live</h3>
-							<div class="kpi-value" id="kpiPublished">34</div>
-							<div class="kpi-sub" style="color: var(--success);">Visible in Store</div>
-						</div>
-						<div class="kpi-icon">✅</div>
-					</div>
-
-					<div class="kpi-card">
-						<div class="kpi-info">
-							<h3>Categories</h3>
-							<div class="kpi-value" id="kpiCategories">8</div>
-							<div class="kpi-sub">Leather Collections</div>
-						</div>
-						<div class="kpi-icon">📂</div>
-					</div>
-
-					<div class="kpi-card">
-						<div class="kpi-info">
-							<h3>In Stock</h3>
-							<div class="kpi-value" id="kpiInStock">34</div>
-							<div class="kpi-sub" style="color: var(--pantone-gold);">Ready for Bulk Order</div>
-						</div>
-						<div class="kpi-icon">📦</div>
-					</div>
-				</section>
-
-				<!-- Catalog Table Management Panel -->
-				<section class="catalog-panel">
-					
-					<div class="panel-header">
-						<div class="panel-title-area">
-							<h2>Real Product Catalog &amp; Descriptions</h2>
-							<p>Real-time data from <strong>https://www.zakarabags.com/shop-3/</strong> and single product pages</p>
-						</div>
-
-						<div style="display: flex; gap: 8px;">
-							<button class="btn-subtle" onclick="downloadCatalogBackup()">
-								<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-								<span>Export Backup</span>
-							</button>
-						</div>
-					</div>
-
-					<!-- Search & Filters -->
-					<div class="filters-bar">
-						<div class="filter-group-left">
-							<div class="search-box">
-								<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-								<input type="text" id="catalogSearchInput" class="search-input" placeholder="Search by name, SKU (e.g. ZB-LB-236), or keyword..." oninput="handleSearchFilter()" />
-							</div>
-
-							<select id="catalogCategoryFilter" class="select-filter" onchange="handleSearchFilter()">
-								<option value="all">All Categories</option>
-							</select>
-
-							<select id="catalogStatusFilter" class="select-filter" onchange="handleSearchFilter()">
-								<option value="all">All Statuses</option>
-								<option value="publish">Published</option>
-								<option value="draft">Draft</option>
-							</select>
-						</div>
-
-						<div class="filter-group-right">
-							<select id="catalogSortFilter" class="select-filter" onchange="handleSearchFilter()">
-								<option value="date-desc">Newest First</option>
-								<option value="name-asc">Title: A &rarr; Z</option>
-								<option value="name-desc">Title: Z &rarr; A</option>
-							</select>
-						</div>
-					</div>
-
-					<!-- Products Table -->
-					<div class="table-responsive">
-						<table class="products-table">
-							<thead>
-								<tr>
-									<th>Product</th>
-									<th>SKU</th>
-									<th>Category</th>
-									<th>Status</th>
-									<th>Stock</th>
-									<th style="text-align: right;">Actions</th>
-								</tr>
-							</thead>
-							<tbody id="catalogTableBody">
-								<!-- Populated dynamically -->
-							</tbody>
-						</table>
-					</div>
-
-					<!-- Footer & Pagination -->
-					<div class="panel-footer">
-						<div id="catalogCountText">Showing 1-12 of 34 products</div>
-						<div class="pagination-nav" id="catalogPagination"></div>
-					</div>
-
-				</section>
-				</div><!-- end #sectionProducts -->
-
-				<!-- SECTION 2: BLOG POSTS & AIOSEO EDITORIAL WORKSPACE -->
-				<div id="sectionBlog" class="admin-section-pane">
-					
-					<!-- Blog KPIs Overview Cards (Interactive Filters) -->
-					<section class="kpi-grid">
-						<div class="kpi-card" id="kpiCardBlogTotal" onclick="setBlogStatusFilter('all')" title="Click to show all blog articles">
-							<div class="kpi-info">
-								<h3>Total Blog Posts</h3>
-								<div class="kpi-value" id="kpiBlogTotal">19</div>
-								<div class="kpi-sub">All Articles &amp; Guides</div>
-							</div>
-							<div class="kpi-icon">📝</div>
-						</div>
-
-						<div class="kpi-card" id="kpiCardBlogPublished" onclick="setBlogStatusFilter('publish')" title="Click to show published live articles">
-							<div class="kpi-info">
-								<h3>Published &amp; Indexed</h3>
-								<div class="kpi-value" id="kpiBlogPublished" style="color: var(--success);">18</div>
-								<div class="kpi-sub" style="color: var(--success);">● Live on Website</div>
-							</div>
-							<div class="kpi-icon">🌐</div>
-						</div>
-
-						<div class="kpi-card" id="kpiCardBlogDrafts" onclick="setBlogStatusFilter('draft')" title="Click to show draft articles">
-							<div class="kpi-info">
-								<h3>Draft Articles</h3>
-								<div class="kpi-value" id="kpiBlogDrafts" style="color: var(--warning);">1</div>
-								<div class="kpi-sub" style="color: var(--warning);">○ Work in Progress</div>
-							</div>
-							<div class="kpi-icon">✍️</div>
-						</div>
-
-						<div class="kpi-card" id="kpiCardBlogAvgSeo" onclick="sortBlogBySeo()" title="Click to sort by AIOSEO score">
-							<div class="kpi-info">
-								<h3>Avg AIOSEO Score</h3>
-								<div class="kpi-value" id="kpiBlogAvgSeo" style="color: #16a34a;">82/100</div>
-								<div class="kpi-sub" id="kpiBlogAvgSeoSub" style="color: #16a34a;">🟢 Strong Search Visibility</div>
-							</div>
-							<div class="kpi-icon">⚡</div>
-						</div>
-					</section>
-
-					<!-- Blog Posts Table Management Panel -->
-					<section class="catalog-panel">
-						<div class="panel-header">
-							<div class="panel-title-area">
-								<h2>Direct Blog Editorial &amp; AIOSEO Optimization</h2>
-								<p>Publish articles with rich media, craft SEO image filenames &amp; alt tags, and resolve real-time ranking errors</p>
-							</div>
-
-							<div style="display: flex; gap: 8px;">
-								<button class="btn-subtle" onclick="syncBlogPostsFromWP(true)">
-									<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6"></path><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
-									<span>Refresh Posts</span>
-								</button>
-								<button class="btn-gold" onclick="openBlogPostModal('new')">
-									<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-									<span>+ New Blog Post</span>
-								</button>
-							</div>
-						</div>
-
-						<!-- Quick Status Filter Segmented Tabs -->
-						<div class="blog-status-tabs" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--border-line);">
-							<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-								<span style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-right: 4px;">Status View:</span>
-								<button type="button" id="tabBlogStatusAll" class="blog-tab-btn active" onclick="setBlogStatusFilter('all')">
-									<span>All Articles</span>
-									<span class="badge" id="quickCountAll" style="background: var(--bg-card-subtle); color: var(--ink-dark); margin-left: 6px;">19</span>
-								</button>
-								<button type="button" id="tabBlogStatusPublish" class="blog-tab-btn" onclick="setBlogStatusFilter('publish')">
-									<span style="color: var(--success); font-weight: bold; margin-right: 4px;">●</span> <span>Published</span>
-									<span class="badge badge-publish" id="quickCountPublish" style="margin-left: 6px;">18</span>
-								</button>
-								<button type="button" id="tabBlogStatusDraft" class="blog-tab-btn" onclick="setBlogStatusFilter('draft')">
-									<span style="color: var(--warning); font-weight: bold; margin-right: 4px;">○</span> <span>Drafts</span>
-									<span class="badge badge-draft" id="quickCountDraft" style="margin-left: 6px;">1</span>
-								</button>
-							</div>
-							<div style="display: flex; align-items: center; gap: 8px;">
-								<button type="button" class="btn-subtle" style="padding: 6px 12px; font-size: 0.8rem;" onclick="sortBlogBySeo()" title="Sort articles by AIOSEO ranking score">
-									<span>⚡ Sort by SEO Score</span>
-								</button>
-							</div>
-						</div>
-
-						<!-- Search & Filters -->
-						<div class="filters-bar">
-							<div class="filter-group-left">
-								<div class="search-box">
-									<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-									<input type="text" id="blogSearchInput" class="search-input" placeholder="Search blog posts by title, focus keyphrase, or tag..." oninput="handleBlogSearchFilter()" />
+					<div class="bento-workspace">
+						
+						<!-- Left Primary Column -->
+						<div class="bento-main-col">
+							
+							<!-- Top 3 Bento Metric Cards -->
+							<section class="bento-top-cards">
+								<!-- Card 1: Total Products (Gray) -->
+								<div class="bento-card bento-card-gray">
+									<div class="bento-card-head">
+										<div class="bento-card-head-left">
+											<span>👜</span>
+											<span>Total Products</span>
+										</div>
+										<button type="button" onclick="setProductQuickTab('all')" style="background:transparent; color:inherit; font-size:1rem;" title="Show All Products">⋮</button>
+									</div>
+									<div class="bento-card-metric">
+										<span class="bento-big-num" id="kpiTotalProducts">34</span>
+										<span class="bento-denom">/ catalog</span>
+										<span class="bento-pct-badge" id="kpiTotalPct">100%</span>
+									</div>
+									<div class="pill-meter-row" id="meterTotalProducts">
+										<!-- Populated dynamically -->
+									</div>
 								</div>
 
-								<select id="blogCategoryFilter" class="select-filter" onchange="handleBlogSearchFilter()">
-									<option value="all">All Blog Categories</option>
-								</select>
+								<!-- Card 2: Published & Live (Lime) -->
+								<div class="bento-card bento-card-lime">
+									<div class="bento-card-head">
+										<div class="bento-card-head-left">
+											<span>✅</span>
+											<span>Published &amp; Live</span>
+										</div>
+										<button type="button" onclick="setProductQuickTab('publish')" style="background:transparent; color:inherit; font-size:1rem;" title="Filter Published">⋮</button>
+									</div>
+									<div class="bento-card-metric">
+										<span class="bento-big-num" id="kpiPublished">34</span>
+										<span class="bento-denom">/ <span id="kpiPublishedDenom">34</span></span>
+										<span class="bento-pct-badge" id="kpiPublishedPct">100%</span>
+									</div>
+									<div class="pill-meter-row" id="meterPublished">
+										<!-- Populated dynamically -->
+									</div>
+								</div>
 
-								<select id="blogStatusFilter" class="select-filter" onchange="handleBlogSearchFilter()">
-									<option value="all">All Statuses</option>
-									<option value="publish">Published</option>
-									<option value="draft">Draft</option>
-								</select>
+								<!-- Card 3: Dark Featured Promo / Sync Card -->
+								<div class="bento-card bento-card-dark">
+									<div class="bento-promo-title">
+										Take Your Product Catalog to the Next Level ↗
+									</div>
+									<button type="button" class="bento-promo-btn" onclick="syncProductsFromWP(true)">
+										<span>Sync Storefront</span>
+										<span>▷</span>
+									</button>
+								</div>
+							</section>
 
-								<select id="blogSeoFilter" class="select-filter" onchange="handleBlogSearchFilter()">
-									<option value="all">All SEO Scores</option>
-									<option value="good">🟢 Good (80-100)</option>
-									<option value="warning">🟠 Needs Work (50-79)</option>
-									<option value="poor">🔴 Critical Issues (&lt;50)</option>
-								</select>
+							<!-- Middle Row: Catalog Statistics Capsule Chart -->
+							<section class="stats-card">
+								<div class="stats-card-header">
+									<div class="stats-title-group">
+										<h3>📊 Product Statistics</h3>
+										<div class="stats-legend">
+											<span><i class="legend-dot" style="background: var(--nixtio-dark);"></i>Published</span>
+											<span><i class="legend-dot" style="background: var(--nixtio-lime); border: 1px solid #d4e666;"></i>In Stock</span>
+										</div>
+									</div>
+									<select id="statsChartFilter" class="select-filter" onchange="renderCatalogCapsuleChart()" style="border-radius: 9999px; padding: 6px 14px; font-size: 0.8rem;">
+										<option value="top">Top Categories</option>
+										<option value="all">All Categories</option>
+									</select>
+								</div>
+
+								<div class="capsule-chart-wrap" id="catalogCapsuleChart">
+									<!-- Populated dynamically from STATE.products & STATE.categories -->
+								</div>
+							</section>
+
+							<!-- Bottom Row: Products Catalog Table Panel -->
+							<section class="catalog-panel">
+								<div class="panel-header">
+									<div class="panel-title-area">
+										<h2>Product Catalog &amp; Descriptions</h2>
+										<p>Real-time WooCommerce product data from <strong>zakarabags.com</strong></p>
+									</div>
+
+									<div style="display: flex; gap: 8px;">
+										<button class="btn-subtle" onclick="downloadCatalogBackup()">
+											<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+											<span>Export Backup</span>
+										</button>
+									</div>
+								</div>
+
+								<!-- Search & Filters -->
+								<div class="filters-bar">
+									<div class="filter-group-left">
+										<div class="search-box">
+											<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+											<input type="text" id="catalogSearchInput" class="search-input" placeholder="Search by name, SKU (e.g. ZB-LB-236), or keyword..." oninput="handleSearchFilter()" />
+										</div>
+
+										<select id="catalogCategoryFilter" class="select-filter" onchange="handleSearchFilter()">
+											<option value="all">All Categories</option>
+										</select>
+
+										<select id="catalogStatusFilter" class="select-filter" onchange="handleSearchFilter()">
+											<option value="all">All Statuses</option>
+											<option value="publish">Published</option>
+											<option value="draft">Draft</option>
+										</select>
+									</div>
+
+									<div class="filter-group-right">
+										<select id="catalogSortFilter" class="select-filter" onchange="handleSearchFilter()">
+											<option value="date-desc">Newest First</option>
+											<option value="name-asc">Title: A &rarr; Z</option>
+											<option value="name-desc">Title: Z &rarr; A</option>
+										</select>
+									</div>
+								</div>
+
+								<!-- Products Table -->
+								<div class="table-responsive">
+									<table class="products-table">
+										<thead>
+											<tr>
+												<th>Product</th>
+												<th>SKU</th>
+												<th>Category</th>
+												<th>Status</th>
+												<th>Stock</th>
+												<th style="text-align: right;">Actions</th>
+											</tr>
+										</thead>
+										<tbody id="catalogTableBody">
+											<!-- Populated dynamically -->
+										</tbody>
+									</table>
+								</div>
+
+								<!-- Footer & Pagination -->
+								<div class="panel-footer">
+									<div id="catalogCountText">Showing 1-12 of 34 products</div>
+									<div class="pagination-nav" id="catalogPagination"></div>
+								</div>
+							</section>
+						</div>
+
+						<!-- Right Rail Column (Product-Only Quick Stats & Links) -->
+						<aside class="bento-right-rail">
+							<div class="rail-mini-grid">
+								<div class="rail-mini-card" style="cursor:pointer;" onclick="document.getElementById('catalogCategoryFilter').focus()">
+									<div class="rail-mini-icon">📂</div>
+									<div class="rail-mini-val" id="kpiCategories">8</div>
+									<div class="rail-mini-label">Categories</div>
+								</div>
+								<div class="rail-mini-card" style="cursor:pointer;" onclick="setProductQuickTab('instock')">
+									<div class="rail-mini-icon">📦</div>
+									<div class="rail-mini-val" id="kpiInStock">34</div>
+									<div class="rail-mini-label">In Stock</div>
+								</div>
 							</div>
 
-							<div class="filter-group-right">
-								<select id="blogSortFilter" class="select-filter" onchange="handleBlogSearchFilter()">
-									<option value="date-desc">Newest First</option>
-									<option value="seo-desc">Highest SEO Score</option>
-									<option value="seo-asc">Lowest SEO Score (Fix First)</option>
-									<option value="title-asc">Title: A &rarr; Z</option>
-								</select>
-							</div>
-						</div>
+							<a href="https://www.zakarabags.com/shop-3/" target="_blank" class="rail-action-card">
+								<div class="rail-action-top">
+									<div class="rail-action-icon">🛍️</div>
+									<span class="rail-action-arrow">↗</span>
+								</div>
+								<div class="rail-action-title">Live Shop (/shop-3/)</div>
+								<div class="rail-action-desc">Preview your live WooCommerce product storefront.</div>
+							</a>
 
-						<!-- Blog Posts Table -->
-						<div class="table-responsive">
-							<table class="products-table">
-								<thead>
-									<tr>
-										<th style="width: 72px;">Image</th>
-										<th>Article Title &amp; Slug</th>
-										<th>Category &amp; Keyphrase</th>
-										<th>Status</th>
-										<th>Date</th>
-										<th>AIOSEO Details</th>
-										<th style="text-align: right;">Actions</th>
-									</tr>
-								</thead>
-								<tbody id="blogTableBody">
-									<!-- Populated dynamically -->
-								</tbody>
-							</table>
-						</div>
+							<a href="Toiletary.html" target="_blank" class="rail-action-card">
+								<div class="rail-action-top">
+									<div class="rail-action-icon">🧳</div>
+									<span class="rail-action-arrow">↗</span>
+								</div>
+								<div class="rail-action-title">Toiletry Bags Page</div>
+								<div class="rail-action-desc">View live leather toiletry bags collection page.</div>
+							</a>
 
-						<!-- Footer & Pagination -->
-						<div class="panel-footer">
-							<div id="blogCountText">Showing 3 blog posts</div>
-						</div>
-					</section>
-				</div><!-- end #sectionBlog -->
+							<a href="wallets.html" target="_blank" class="rail-action-card">
+								<div class="rail-action-top">
+									<div class="rail-action-icon">👛</div>
+									<span class="rail-action-arrow">↗</span>
+								</div>
+								<div class="rail-action-title">Leather Wallets Page</div>
+								<div class="rail-action-desc">View live leather wallets collection page.</div>
+							</a>
 
+							<a href="https://www.zakarabags.com/wp-admin/edit.php?post_type=product" target="_blank" class="rail-action-card">
+								<div class="rail-action-top">
+									<div class="rail-action-icon">⚙️</div>
+									<span class="rail-action-arrow">↗</span>
+								</div>
+								<div class="rail-action-title">WP Admin Products</div>
+								<div class="rail-action-desc">Open WooCommerce products directly in WordPress.</div>
+							</a>
+						</aside>
+
+					</div>
+				</div><!-- end #sectionProducts -->
 			</main>
 		</div>
 
@@ -4106,424 +4812,7 @@
 		</div>
 	</div>
 
-
-	<!-- ==========================================================================
-	     4. BLOG POST EDITOR & DYNAMIC AIOSEO RANKING ENGINE MODAL
-	     ========================================================================== -->
-	<div id="blogPostModal" class="modal-backdrop">
-		<div class="modal-container modal-wide">
-			
-			<div class="modal-header">
-				<div class="modal-title-wrap">
-					<h3 id="blogModalHeading">Create New Blog Post</h3>
-					<p id="blogModalSubHeading">Write rich articles with SEO-friendly images &amp; optimize search ranking with live AIOSEO checks</p>
-				</div>
-				<div style="display: flex; align-items: center; gap: 10px;">
-					<span id="blogLiveScoreHeader" class="aioseo-score-pill score-good" style="font-size: 0.88rem; padding: 6px 14px;">
-						⚡ AIOSEO Score: <strong id="blogHeaderScoreNum">0</strong>/100
-					</span>
-					<button class="modal-close-btn" onclick="closeBlogPostModal()">&times;</button>
-				</div>
-			</div>
-
-			<!-- TWO-COLUMN LAYOUT: Content on Left, Dynamic AIOSEO on Right -->
-			<div class="blog-modal-layout">
-				
-				<!-- LEFT COLUMN: Article Content Studio -->
-				<div class="blog-content-column">
-					<input type="hidden" id="editBlogPostId" />
-
-					<!-- Post Title & Live Slug Generator -->
-					<div class="form-group">
-						<div style="display: flex; justify-content: space-between; align-items: center;">
-							<label class="form-label" for="blogPostTitle">Article Title *</label>
-							<span style="font-size: 0.74rem; color: var(--text-muted);" id="blogTitleCharCount">0 chars (recommended 40-60)</span>
-						</div>
-						<input type="text" id="blogPostTitle" class="form-input" placeholder="e.g. The Ultimate Guide to Full Grain Leather Bags" style="font-size: 1.15rem; font-weight: 600;" required oninput="handleBlogTitleInput(this.value)" />
-					</div>
-
-					<!-- Permalink / Slug -->
-					<div class="form-group">
-						<label class="form-label" for="blogPostSlug">URL Permalink &amp; Slug</label>
-						<div class="form-input-wrap" style="display: flex; align-items: center; background: #faf8f5; border: 1.5px solid var(--border-line); border-radius: var(--radius-sm); padding: 0 10px;">
-							<span style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); white-space: nowrap;">
-								https://www.zakarabags.com/blog/
-							</span>
-							<input type="text" id="blogPostSlug" class="form-input" style="border: none; background: transparent; padding: 10px 4px; font-family: var(--font-mono); font-size: 0.84rem;" placeholder="clean-seo-slug" oninput="runAioseoAnalysis()" />
-							<button type="button" class="btn-subtle" onclick="autoGenerateSlugFromTitle()" style="padding: 4px 10px; font-size: 0.75rem; white-space: nowrap;">
-								⚡ Regenerate
-							</button>
-						</div>
-					</div>
-
-					<!-- Categories & Tags Row -->
-					<div class="form-grid-3">
-						<div class="form-group">
-							<label class="form-label" for="blogPostCategory">Category</label>
-							<select id="blogPostCategory" class="form-input" onchange="runAioseoAnalysis()">
-								<option value="Leather Care & Guides">Leather Care &amp; Guides</option>
-								<option value="Craftsmanship">Craftsmanship</option>
-								<option value="Style & Fashion">Style &amp; Fashion</option>
-								<option value="Wholesale & B2B Manufacturing">Wholesale &amp; B2B Manufacturing</option>
-								<option value="Travel & Everyday Carry">Travel &amp; Everyday Carry</option>
-								<option value="Product Spotlights">Product Spotlights</option>
-							</select>
-						</div>
-
-						<div class="form-group">
-							<label class="form-label" for="blogPostStatus">Publish Status</label>
-							<select id="blogPostStatus" class="form-input">
-								<option value="publish">Published &amp; Live</option>
-								<option value="draft">Draft (Work in Progress)</option>
-							</select>
-						</div>
-
-						<div class="form-group">
-							<label class="form-label" for="blogPostTags">Tags (Comma-separated)</label>
-							<input type="text" id="blogPostTags" class="form-input" placeholder="Leather, Luxury, Care" />
-						</div>
-					</div>
-
-					<!-- Excerpt / Meta Description Preview -->
-					<div class="form-group">
-						<div style="display: flex; justify-content: space-between; align-items: center;">
-							<label class="form-label" for="blogPostExcerpt">Article Summary &amp; Search Excerpt</label>
-							<span style="font-size: 0.74rem; color: var(--text-muted);" id="blogExcerptCharCount">0 chars</span>
-						</div>
-						<textarea id="blogPostExcerpt" class="form-input" rows="2" placeholder="Brief summary of the article for blog cards and default meta description..." oninput="handleBlogExcerptInput(this.value)"></textarea>
-					</div>
-
-					<!-- Featured Image Studio Card (With SEO Filename, Alt, Title) -->
-					<div class="form-group">
-						<label class="form-label">Featured Image &amp; Media SEO</label>
-						<div style="display: flex; gap: 16px; align-items: center; padding: 14px; background: #faf8f5; border: 1.5px solid var(--border-line); border-radius: var(--radius-sm);">
-							<div style="position: relative; width: 110px; height: 80px; flex-shrink: 0; border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--border-line); background: #eee;">
-								<img id="blogFeaturedPreview" src="https://www.zakarabags.com/wp-content/uploads/2022/01/IMG_3663-1.jpg" alt="Featured Image Preview" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.src='https://www.zakarabags.com/wp-content/uploads/2022/01/IMG_3663-1.jpg'" />
-							</div>
-							
-							<div style="flex: 1; display: flex; flex-direction: column; gap: 4px;">
-								<div style="display: flex; align-items: center; gap: 8px;">
-									<strong id="blogFeaturedFilenameText" style="font-family: var(--font-mono); font-size: 0.82rem; color: var(--ink-dark);">featured-image.jpg</strong>
-									<span id="blogFeaturedAltBadge" class="seo-alt-pill has-alt">Alt: Configured</span>
-								</div>
-								<span id="blogFeaturedAltTextDisplay" style="font-size: 0.76rem; color: var(--text-muted); text-overflow: ellipsis; overflow: hidden; white-space: nowrap; max-width: 380px;">
-									Alt: Full grain leather bag craftsmanship
-								</span>
-								<div style="display: flex; gap: 8px; margin-top: 4px;">
-									<button type="button" class="btn-subtle" onclick="triggerBlogFeaturedUpload()" style="padding: 4px 10px; font-size: 0.76rem;">
-										📁 Upload New Photo
-									</button>
-									<button type="button" class="btn-subtle" onclick="openImageSeoModalForBlogFeatured()" style="padding: 4px 10px; font-size: 0.76rem; background: #fff8f0; color: var(--pantone-cocoa); border-color: var(--pantone-gold);">
-										🏷️ Edit Alt, Title &amp; Rename
-									</button>
-								</div>
-							</div>
-						</div>
-						<!-- Hidden inputs for featured image state -->
-						<input type="hidden" id="blogFeaturedSrc" value="https://www.zakarabags.com/wp-content/uploads/2022/01/IMG_3663-1.jpg" />
-						<input type="hidden" id="blogFeaturedAlt" value="Artisan full grain leather craftsmanship" />
-						<input type="hidden" id="blogFeaturedTitle" value="Handcrafted Leather Bags" />
-						<input type="hidden" id="blogFeaturedFilename" value="full-grain-leather-craftsmanship.jpg" />
-						<input type="file" id="blogFeaturedFileInput" accept="image/*" style="display: none;" onchange="handleBlogFeaturedFileUpload(this.files)" />
-					</div>
-
-					<!-- Rich WYSIWYG Content Area -->
-					<div class="form-group" style="margin-top: 6px;">
-						<div style="display: flex; justify-content: space-between; align-items: center;">
-							<label class="form-label" style="margin: 0;">Article Content *</label>
-							<div style="font-size: 0.76rem; color: var(--text-muted); display: flex; align-items: center; gap: 12px;">
-								<span id="blogContentWordCount">0 words</span>
-								<span id="blogContentCharCount">0 characters</span>
-							</div>
-						</div>
-
-						<div class="rich-editor-wrap">
-							<!-- WYSIWYG Toolbar -->
-							<div class="rich-editor-toolbar">
-								<button type="button" class="editor-btn" onclick="execBlogEditorCmd('formatBlock', '<h2>')" title="Add Heading 2">
-									<strong>H2</strong>
-								</button>
-								<button type="button" class="editor-btn" onclick="execBlogEditorCmd('formatBlock', '<h3>')" title="Add Heading 3">
-									<strong>H3</strong>
-								</button>
-								<div class="editor-btn-divider"></div>
-								<button type="button" class="editor-btn" onclick="execBlogEditorCmd('bold')" title="Bold (Ctrl+B)">
-									<strong>B</strong>
-								</button>
-								<button type="button" class="editor-btn" onclick="execBlogEditorCmd('italic')" title="Italic (Ctrl+I)">
-									<em>I</em>
-								</button>
-								<div class="editor-btn-divider"></div>
-								<button type="button" class="editor-btn" onclick="execBlogEditorCmd('insertUnorderedList')" title="Bullet List">
-									• List
-								</button>
-								<button type="button" class="editor-btn" onclick="execBlogEditorCmd('insertOrderedList')" title="Numbered List">
-									1. List
-								</button>
-								<button type="button" class="editor-btn" onclick="execBlogEditorCmd('formatBlock', '<blockquote>')" title="Blockquote">
-									❝ Quote
-								</button>
-								<div class="editor-btn-divider"></div>
-								<button type="button" class="editor-btn" onclick="insertLinkInBlogEditor()" title="Insert Hyperlink">
-									🔗 Link
-								</button>
-								<button type="button" class="editor-btn btn-seo-insert" onclick="openInsertImageModalForBlog()" title="Insert Image with SEO Alt, Title & Sanitized Filename">
-									🖼️ Insert SEO Image
-								</button>
-								<div class="editor-btn-divider"></div>
-								<button type="button" class="editor-btn" id="btnToggleBlogHtml" onclick="toggleBlogEditorSourceMode()" title="Toggle Visual WYSIWYG / Raw HTML Source">
-									&lt;/&gt; HTML Source
-								</button>
-							</div>
-
-							<!-- Visual Editable Surface -->
-							<div id="blogContentVisual" class="rich-editor-content" contenteditable="true" oninput="handleBlogContentInput()" onkeyup="handleBlogContentInput()" placeholder="Write your full article content here... Use H2/H3 headings, add links, and include your focus keyphrase."></div>
-							
-							<!-- Raw HTML Textarea (hidden by default) -->
-							<textarea id="blogContentRaw" class="rich-editor-content" style="display: none; font-family: var(--font-mono); font-size: 0.86rem;" oninput="syncBlogContentFromRaw()"></textarea>
-						</div>
-					</div>
-
-				</div>
-
-				<!-- RIGHT COLUMN: Dynamic AIOSEO Ranking Engine & AI Copilot -->
-				<div class="blog-aioseo-column" id="blogAioseoColumn">
-					
-					<!-- Segmented Navigation Tabs: AI Copilot vs Live AIOSEO Audit -->
-					<div class="blog-right-tabs-header">
-						<button type="button" class="blog-right-tab-btn active" id="tabBtnAiCopilot" onclick="switchBlogRightTab('ai')">
-							<span style="font-size: 1.05rem;">✨</span>
-							<span>Gemini AI Studio</span>
-							<span class="ai-tab-badge" id="aiTabBadgeText">FLASH</span>
-						</button>
-						<button type="button" class="blog-right-tab-btn" id="tabBtnAioseoAudit" onclick="switchBlogRightTab('audit')">
-							<span style="font-size: 1.05rem;">📋</span>
-							<span>Live AIOSEO Audit</span>
-							<span class="audit-tab-score-pill" id="auditTabScoreBadge">85/100</span>
-						</button>
-					</div>
-
-					<!-- TAB PANE 1: ✨ GEMINI FLASH AI SEO STUDIO -->
-					<div id="paneBlogRightAi" class="blog-right-pane active">
-						
-						<!-- AI Status & Score Projection Bar -->
-						<div class="ai-studio-header-card">
-							<div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px;">
-								<div>
-									<div style="display: flex; align-items: center; gap: 8px;">
-										<span style="font-size: 1.25rem;">✨</span>
-										<strong style="font-size: 0.96rem; color: #ffffff;">Google Gemini Flash Copilot</strong>
-										<span class="ai-tag-pill" id="aiCopilotModelBadge">FLASH</span>
-									</div>
-									<div style="font-size: 0.74rem; color: #d6c7b2; margin-top: 3px;">
-										Auto-boosts AIOSEO ranking to 95+ and lists required manual steps
-									</div>
-								</div>
-								<button type="button" class="btn-subtle" onclick="openAiSettingsModal()" style="padding: 4px 10px; font-size: 0.74rem; background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.22); border-radius: 4px;" title="Configure Google Gemini API Key">
-									⚙️ AI Key
-								</button>
-							</div>
-
-							<!-- Live Score Projection Banner -->
-							<div class="ai-score-projection-strip" id="aiScoreProjectionStrip">
-								<div class="ai-proj-item">
-									<span class="ai-proj-lbl">Current Live Score</span>
-									<span class="ai-proj-val" id="aiProjCurrentScore" style="color: #f87171;">45/100</span>
-								</div>
-								<div class="ai-proj-arrow">&rarr;</div>
-								<div class="ai-proj-item">
-									<span class="ai-proj-lbl">Projected with AI</span>
-									<span class="ai-proj-val" id="aiProjNewScore" style="color: #4ade80;">95-100</span>
-								</div>
-							</div>
-
-							<!-- Big Run Button -->
-							<button type="button" class="ai-btn-optimize" id="btnAiOptimizeRanking" onclick="runAiAioseoOptimization()" style="margin-top: 12px;">
-								<span id="aiBtnSpinner" style="display: none;">⏳</span>
-								<span id="aiBtnIcon">⚡</span>
-								<span id="aiBtnLabel">AI Auto-Improve AIOSEO Ranking</span>
-							</button>
-
-							<!-- Key Status Strip -->
-							<div id="aiKeyStatusBanner" style="margin-top: 10px; font-size: 0.74rem; display: flex; justify-content: space-between; align-items: center; color: #d6c7b2;">
-								<span id="aiKeyStatusText">🔑 Checking API key...</span>
-								<a href="#" onclick="openAiSettingsModal(); return false;" style="color: var(--pantone-gold); text-decoration: underline;">Configure</a>
-							</div>
-						</div>
-
-						<!-- AI Optimization Results & Manual Action Breakdown -->
-						<div id="aiOptimizationResultsContainer" style="display: block;">
-							<!-- Default welcoming card before running -->
-							<div class="ai-idle-intro-card">
-								<div style="font-size: 2rem; margin-bottom: 8px;">🚀</div>
-								<strong style="color: var(--ink-dark); font-size: 0.92rem; display: block; margin-bottom: 4px;">
-									Ready to Auto-Elevate Article Ranking
-								</strong>
-								<p style="font-size: 0.78rem; color: var(--text-muted); margin: 0 0 14px; line-height: 1.45;">
-									Click <strong>"AI Auto-Improve AIOSEO Ranking"</strong> above. Gemini Flash will analyze your title, slug, keyphrase density, and content hook, then separate automated 1-click fixes from actions requiring manual editorial attention.
-								</p>
-								<div style="display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;">
-									<span style="font-size: 0.72rem; background: #e0f2fe; color: #0369a1; padding: 3px 8px; border-radius: 4px; font-weight: 600;">⚡ 1-Click Keyphrase</span>
-									<span style="font-size: 0.72rem; background: #dcfce7; color: #15803d; padding: 3px 8px; border-radius: 4px; font-weight: 600;">⚡ CTR Title &amp; Meta</span>
-									<span style="font-size: 0.72rem; background: #fef3c7; color: #b45309; padding: 3px 8px; border-radius: 4px; font-weight: 600;">📋 Step-by-Step Manual Guide</span>
-								</div>
-							</div>
-						</div>
-
-					</div>
-
-					<!-- TAB PANE 2: 📋 LIVE AIOSEO AUDIT & SERP PREVIEW -->
-					<div id="paneBlogRightAudit" class="blog-right-pane" style="display: none;">
-						
-						<!-- Quick switch to AI copilot banner -->
-						<div class="aioseo-ai-callout" onclick="switchBlogRightTab('ai')">
-							<span>✨ Auto-fix all these errors with Gemini Flash</span>
-							<strong style="text-decoration: underline;">Open AI Copilot &rarr;</strong>
-						</div>
-
-						<!-- AIOSEO Live Score Gauge Box -->
-						<div class="aioseo-box">
-							<div class="aioseo-box-header">
-								<div class="aioseo-box-title">
-									<span>⚡</span> AIOSEO Dynamic Ranking Engine
-								</div>
-								<span id="aioseoRealtimePill" style="font-size: 0.72rem; padding: 2px 8px; border-radius: var(--radius-full); background: #dcfce7; color: #166534; font-weight: 700;">
-									● LIVE ANALYZER
-								</span>
-							</div>
-
-							<div class="aioseo-gauge-wrap">
-								<svg width="84" height="84" viewBox="0 0 100 100">
-									<circle class="gauge-bg" cx="50" cy="50" r="42" stroke-width="9"></circle>
-									<circle id="aioseoGaugeCircle" class="gauge-fill" cx="50" cy="50" r="42" stroke-width="9" stroke="#16a34a" stroke-dasharray="264" stroke-dashoffset="40"></circle>
-								</svg>
-
-								<div class="aioseo-gauge-meta">
-									<div id="aioseoGaugeScoreNum" class="aioseo-gauge-score" style="color: #16a34a;">85/100</div>
-									<div id="aioseoGaugeStatusText" class="aioseo-gauge-status" style="color: #16a34a;">Good Ranking</div>
-									<div style="font-size: 0.74rem; color: var(--text-muted); margin-top: 3px;">
-										Updates live as you fix errors below
-									</div>
-								</div>
-							</div>
-
-							<!-- Focus Keyphrase Input -->
-							<div class="form-group" style="margin-bottom: 8px;">
-								<label class="form-label" for="blogFocusKeyphrase" style="font-size: 0.8rem; font-weight: 700;">
-									🎯 Focus Keyphrase *
-								</label>
-								<input type="text" id="blogFocusKeyphrase" class="form-input" placeholder="e.g. full grain leather vs genuine leather" style="font-size: 0.88rem; font-weight: 600;" oninput="runAioseoAnalysis()" />
-								<div style="display: flex; justify-content: space-between; align-items: center; margin-top: 4px; font-size: 0.74rem; color: var(--text-muted);">
-									<span>Density: <strong id="aioseoDensityVal" style="color: var(--ink-dark);">0%</strong> (Aim for 0.8% - 2.5%)</span>
-									<span id="aioseoDensityOccurrences">0 occurrences</span>
-								</div>
-							</div>
-						</div>
-
-						<!-- Google SERP Snippet Preview Box -->
-						<div class="aioseo-box">
-							<div class="serp-preview-header">
-								<span>Google Search Result Snippet</span>
-								<span style="display: inline-flex; gap: 4px;">
-									<span style="font-size: 0.72rem; color: var(--pantone-cocoa); font-weight: 600;">Desktop / Mobile Preview</span>
-								</span>
-							</div>
-
-							<div class="serp-preview-box">
-								<div class="serp-breadcrumb">
-									<img src="https://www.zakarabags.com/wp-content/uploads/2019/07/cropped-Zakara-Logo-192x192.png" alt="Zakara Favicon" class="serp-favicon" />
-									<span>https://www.zakarabags.com &rsaquo; blog &rsaquo; <span id="serpSlugText">post-slug</span></span>
-								</div>
-								<a href="#" class="serp-title" id="serpTitleText" onclick="return false;">
-									Article SEO Title | Zakara Bags
-								</a>
-								<div class="serp-snippet" id="serpSnippetText">
-									Article meta description snippet showing how this blog post will appear in Google search results...
-								</div>
-							</div>
-
-							<!-- SEO Title & Meta Description Override -->
-							<div style="margin-top: 12px; display: flex; flex-direction: column; gap: 10px;">
-								<div>
-									<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px;">
-										<label class="form-label" for="blogSeoTitle" style="font-size: 0.76rem; font-weight: 600; margin: 0;">SEO Title Tag</label>
-										<span id="seoTitleCounter" style="font-size: 0.72rem; color: var(--text-muted);">0 / 60 chars</span>
-									</div>
-									<input type="text" id="blogSeoTitle" class="form-input" style="padding: 7px 10px; font-size: 0.82rem;" placeholder="Leave blank to use post title" oninput="handleSeoTitleInput(this.value)" />
-								</div>
-
-								<div>
-									<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px;">
-										<label class="form-label" for="blogMetaDescription" style="font-size: 0.76rem; font-weight: 600; margin: 0;">Meta Description</label>
-										<span id="metaDescCounter" style="font-size: 0.72rem; color: var(--text-muted);">0 / 160 chars</span>
-									</div>
-									<textarea id="blogMetaDescription" class="form-input" rows="2" style="padding: 7px 10px; font-size: 0.82rem;" placeholder="Leave blank to use excerpt" oninput="handleMetaDescInput(this.value)"></textarea>
-								</div>
-							</div>
-						</div>
-
-						<!-- AIOSEO Dynamic Ranking Errors & Checklist -->
-						<div class="aioseo-box" style="flex: 1;">
-							<div class="aioseo-box-header">
-								<div class="aioseo-box-title" style="font-size: 0.88rem;">
-									<span>📋</span> Ranking Checklist &amp; Errors
-								</div>
-								<span id="aioseoIssueSummaryBadge" style="font-size: 0.72rem; font-weight: 700; color: #dc2626;">
-									0 Errors
-								</span>
-							</div>
-
-							<!-- Filter Tabs (All, Critical Errors, Warnings, Passed) -->
-							<div class="aioseo-tabs-bar">
-								<button type="button" class="aioseo-filter-btn active" id="tabAioseoAll" onclick="filterAioseoIssues('all')">
-									All (<span id="countAioseoAll">0</span>)
-								</button>
-								<button type="button" class="aioseo-filter-btn" id="tabAioseoErrors" onclick="filterAioseoIssues('error')">
-									🔴 Errors (<span id="countAioseoErrors">0</span>)
-								</button>
-								<button type="button" class="aioseo-filter-btn" id="tabAioseoWarnings" onclick="filterAioseoIssues('warning')">
-									🟠 Warnings (<span id="countAioseoWarnings">0</span>)
-								</button>
-								<button type="button" class="aioseo-filter-btn" id="tabAioseoPassed" onclick="filterAioseoIssues('good')">
-									🟢 Passed (<span id="countAioseoPassed">0</span>)
-								</button>
-							</div>
-
-							<!-- Dynamic List of Errors / Passed Checks -->
-							<div class="aioseo-issues-list" id="aioseoIssuesContainer">
-								<!-- Dynamically generated items -->
-							</div>
-						</div>
-
-					</div>
-
-				</div>
-
-			</div>
-
-			<!-- Modal Footer -->
-			<div class="modal-footer">
-				<div style="display: flex; align-items: center; gap: 8px;">
-					<button type="button" class="btn-subtle" onclick="deleteCurrentBlogPost()" id="btnDeleteBlogPost" style="color: var(--danger); display: none;">
-						🗑️ Delete Post
-					</button>
-				</div>
-				<div class="modal-footer-right">
-					<button type="button" class="btn-subtle" onclick="closeBlogPostModal()">Cancel</button>
-					<button type="button" class="btn-subtle" onclick="saveBlogPost('draft')" id="btnSaveBlogDraft">
-						Save as Draft
-					</button>
-					<button type="button" class="btn-gold" onclick="saveBlogPost('publish')" id="btnSaveBlogPublish">
-						<span>🚀 Publish Article</span>
-					</button>
-				</div>
-			</div>
-
-		</div>
-	</div>
-
-
-	<!-- ==========================================================================
+<!-- ==========================================================================
 	     5. IMAGE SEO STUDIO & FRIENDLY RENAMER MODAL
 	     ========================================================================== -->
 	<div id="imageSeoModal" class="modal-backdrop">
@@ -4698,13 +4987,7 @@
 			galleryImages: [],
 			productImages: [],
 			customSpecs: [],
-			// Editorial & Blog State
 			activeMainSection: 'products',
-			blogPosts: [],
-			filteredBlogPosts: [],
-			activeEditingPost: null,
-			blogCategories: [],
-			aioseoIssueFilter: 'all',
 			activeImageSeoTarget: null
 		};
 
@@ -5363,18 +5646,7 @@
 				} catch (e) {}
 			}
 
-			// Pre-hydrate blog posts from cache for instant loading of all posted & draft articles
-			const cachedBlog = localStorage.getItem("zakara_cached_blog_posts");
-			if (cachedBlog) {
-				try {
-					STATE.blogPosts = JSON.parse(cachedBlog);
-					renderBlogPostsTable();
-					updateBlogKpis();
-				} catch (e) {}
-			}
-
 			await syncProductsFromWP(false);
-			await syncBlogPostsFromWP(false);
 		}
 
 		async function syncProductsFromWP(showNotification = true) {
@@ -5616,6 +5888,99 @@
 		/* --------------------------------------------------------------------------
 		   3. UI RENDERING: KPIS, FILTERS, TABLE & PAGINATION
 		   -------------------------------------------------------------------------- */
+		function renderPillMeter(elId, ratio) {
+			const el = document.getElementById(elId);
+			if (!el) return;
+			const totalBars = 8;
+			const filled = Math.max(0, Math.min(totalBars, Math.round((ratio || 0) * totalBars)));
+			let html = "";
+			for (let i = 0; i < totalBars; i++) {
+				html += `<div class="pill-meter-bar ${i < filled ? '' : 'empty'}"></div>`;
+			}
+			el.innerHTML = html;
+		}
+
+		function renderCatalogCapsuleChart() {
+			const container = document.getElementById("catalogCapsuleChart");
+			if (!container) return;
+			const products = STATE.products || [];
+			const mode = (document.getElementById("statsChartFilter") || {}).value || "top";
+
+			// Aggregate product counts by primary category
+			const catMap = new Map();
+			products.forEach(p => {
+				const cats = (p.categories && p.categories.length) ? p.categories : [{ id: "uncat", name: "Leather Goods" }];
+				const primary = cats[0];
+				const key = primary.name || "Leather Goods";
+				if (!catMap.has(key)) {
+					catMap.set(key, { id: primary.id, name: key, total: 0, published: 0, inStock: 0 });
+				}
+				const entry = catMap.get(key);
+				entry.total += 1;
+				if (p.status === "publish") entry.published += 1;
+				if (p.stock_status === "instock") entry.inStock += 1;
+			});
+
+			let entries = Array.from(catMap.values()).sort((a, b) => b.total - a.total);
+			if (mode === "top") entries = entries.slice(0, 7);
+
+			if (!entries.length) {
+				container.innerHTML = `<div style="grid-column: 1 / -1; text-align:center; color: var(--nixtio-text-muted); font-size:0.85rem; align-self:center;">Sync products from WordPress to view category analytics</div>`;
+				return;
+			}
+
+			const maxCount = Math.max(...entries.map(e => e.total), 1);
+			container.style.gridTemplateColumns = `repeat(${entries.length}, minmax(0, 1fr))`;
+
+			container.innerHTML = entries.map((e, idx) => {
+				const totalPct = Math.round((e.total / maxCount) * 100);
+				const pubRatio = e.total ? Math.round((e.published / e.total) * 100) : 0;
+				const stockHeight = Math.max(14, Math.round((e.inStock / maxCount) * 72));
+				const pubHeight = Math.max(14, Math.round((e.published / maxCount) * 58));
+				const highlightClass = idx === 0 ? "highlight" : "";
+				return `
+					<div class="capsule-col ${highlightClass}" onclick="filterByCategoryName('${escapeHtml(e.name)}')" title="${escapeHtml(e.name)}: ${e.published} published, ${e.inStock} in stock">
+						<div class="capsule-tooltip">${pubRatio}% (${e.total})</div>
+						<div class="capsule-track">
+							<div class="capsule-seg-dark" style="height: ${pubHeight}%;"></div>
+							<div class="capsule-seg-lime" style="height: ${stockHeight}%;"></div>
+						</div>
+						<div class="capsule-label">${escapeHtml(e.name)}</div>
+					</div>
+				`;
+			}).join("");
+		}
+
+		function filterByCategoryName(catName) {
+			const sel = document.getElementById("catalogCategoryFilter");
+			if (!sel) return;
+			for (let i = 0; i < sel.options.length; i++) {
+				if (sel.options[i].text.toLowerCase().startsWith(catName.toLowerCase())) {
+					sel.selectedIndex = i;
+					break;
+				}
+			}
+			handleSearchFilter();
+			document.querySelector(".catalog-panel")?.scrollIntoView({ behavior: "smooth", block: "start" });
+		}
+
+		function setProductQuickTab(tab) {
+			document.querySelectorAll(".nixtio-pill-tab").forEach(btn => {
+				btn.classList.toggle("active", btn.dataset.tab === tab);
+			});
+			const statusSel = document.getElementById("catalogStatusFilter");
+			STATE.stockFilter = "all";
+			if (tab === "all") {
+				if (statusSel) statusSel.value = "all";
+			} else if (tab === "publish" || tab === "draft") {
+				if (statusSel) statusSel.value = tab;
+			} else if (tab === "instock" || tab === "outofstock") {
+				if (statusSel) statusSel.value = "all";
+				STATE.stockFilter = tab;
+			}
+			handleSearchFilter();
+		}
+
 		function updateKpis() {
 			const total = STATE.products.length;
 			const published = STATE.products.filter(p => p.status === "publish").length;
@@ -5624,11 +5989,25 @@
 			const catCount = STATE.categories.length || 
 				new Set(STATE.products.flatMap(p => (p.categories || []).map(c => c.name))).size || 8;
 
+			const pubPct = total ? Math.round((published / total) * 100) : 0;
+			const stockPct = total ? Math.round((inStock / total) * 100) : 0;
+
 			document.getElementById("kpiTotalProducts").textContent = total;
 			document.getElementById("kpiPublished").textContent = published;
 			document.getElementById("kpiCategories").textContent = catCount;
 			document.getElementById("kpiInStock").textContent = inStock;
 			document.getElementById("sidebarProductCount").textContent = total;
+
+			const kpiTotalPct = document.getElementById("kpiTotalPct");
+			if (kpiTotalPct) kpiTotalPct.textContent = `${stockPct}% in stock`;
+			const kpiPubDenom = document.getElementById("kpiPublishedDenom");
+			if (kpiPubDenom) kpiPubDenom.textContent = total;
+			const kpiPubPct = document.getElementById("kpiPublishedPct");
+			if (kpiPubPct) kpiPubPct.textContent = `${pubPct}%`;
+
+			renderPillMeter("meterTotalProducts", total ? inStock / total : 0);
+			renderPillMeter("meterPublished", total ? published / total : 0);
+			renderCatalogCapsuleChart();
 
 			const allProdLink = document.querySelector(".nav-link[data-tooltip^='All Products']");
 			if (allProdLink) {
@@ -5663,8 +6042,9 @@
 					(p.categories && p.categories.some(c => String(c.id) === String(catFilter) || String(c.name).toLowerCase() === catFilter.toLowerCase()));
 
 				const matchStatus = statusFilter === "all" || p.status === statusFilter;
+				const matchStock = !STATE.stockFilter || STATE.stockFilter === "all" || p.stock_status === STATE.stockFilter;
 
-				return matchQuery && matchCat && matchStatus;
+				return matchQuery && matchCat && matchStatus && matchStock;
 			});
 
 			STATE.filteredProducts.sort((a, b) => {
@@ -7282,16 +7662,22 @@
 		/* --------------------------------------------------------------------------
 		   7. SIDEBAR COLLAPSE & ICON-ONLY VIEW LOGIC
 		   -------------------------------------------------------------------------- */
-		function toggleSidebarCollapse() {
+		function initSidebarState() {
 			const sidebar = document.getElementById("adminSidebar");
 			if (!sidebar) return;
-			const isCollapsed = sidebar.classList.toggle("collapsed");
-			localStorage.setItem("zakara_sidebar_collapsed", isCollapsed ? "true" : "false");
+			const isExpanded = localStorage.getItem("zakara_sidebar_expanded") === "true";
+			sidebar.classList.toggle("expanded", isExpanded);
+		}
 
-			const topbarBtn = document.getElementById("topbarSidebarToggle");
-			if (topbarBtn) {
-				topbarBtn.title = isCollapsed ? "Expand sidebar to full width" : "Collapse sidebar (icons only)";
-			}
+		function toggleSidebarExpand() {
+			const sidebar = document.getElementById("adminSidebar");
+			if (!sidebar) return;
+			const isExpanded = sidebar.classList.toggle("expanded");
+			localStorage.setItem("zakara_sidebar_expanded", isExpanded ? "true" : "false");
+		}
+
+		function toggleSidebarCollapse() {
+			toggleSidebarExpand();
 		}
 
 		/* ==========================================================================
@@ -7302,47 +7688,15 @@
 		 * Switch between E-Commerce Products and Editorial Blog workspaces
 		 */
 		function switchMainSection(section) {
-			STATE.activeMainSection = section;
+			STATE.activeMainSection = 'products';
 			const sectionProducts = document.getElementById("sectionProducts");
-			const sectionBlog = document.getElementById("sectionBlog");
-			const navLinkProducts = document.getElementById("navLinkProducts");
-			const navLinkBlog = document.getElementById("navLinkBlog");
 			const topStatus = document.getElementById("topbarSyncStatus");
-
-			if (section === "blog") {
-				if (sectionProducts) {
-					sectionProducts.classList.remove("active");
-					sectionProducts.style.display = "none";
-				}
-				if (sectionBlog) {
-					sectionBlog.classList.add("active");
-					sectionBlog.style.display = "block";
-				}
-				if (navLinkProducts) navLinkProducts.classList.remove("active");
-				if (navLinkBlog) navLinkBlog.classList.add("active");
-				if (topStatus) {
-					topStatus.textContent = `Editorial Blog Studio (${(STATE.blogPosts || []).length} Posts Cached)`;
-				}
-				if (!STATE.blogPosts || !STATE.blogPosts.length) {
-					syncBlogPostsFromWP(false);
-				} else {
-					renderBlogPostsTable();
-					updateBlogKpis();
-				}
-			} else {
-				if (sectionBlog) {
-					sectionBlog.classList.remove("active");
-					sectionBlog.style.display = "none";
-				}
-				if (sectionProducts) {
-					sectionProducts.classList.add("active");
-					sectionProducts.style.display = "block";
-				}
-				if (navLinkBlog) navLinkBlog.classList.remove("active");
-				if (navLinkProducts) navLinkProducts.classList.add("active");
-				if (topStatus) {
-					topStatus.textContent = `Connected: WooCommerce REST API (${(STATE.products || []).length} Products)`;
-				}
+			if (sectionProducts) {
+				sectionProducts.classList.add("active");
+				sectionProducts.style.display = "block";
+			}
+			if (topStatus) {
+				topStatus.textContent = `Connected: WooCommerce REST API (${(STATE.products || []).length} Products)`;
 			}
 		}
 

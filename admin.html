@@ -4127,76 +4127,6 @@
 									<!-- Populated dynamically from STATE.products & STATE.categories -->
 								</div>
 							</section>
-
-							<!-- Bottom Row: Products Catalog Table Panel -->
-							<section class="catalog-panel">
-								<div class="panel-header">
-									<div class="panel-title-area">
-										<h2>Product Catalog &amp; Descriptions</h2>
-										<p>Real-time WooCommerce product data from <strong>zakarabags.com</strong></p>
-									</div>
-
-									<div style="display: flex; gap: 8px;">
-										<button class="btn-subtle" onclick="downloadCatalogBackup()">
-											<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-											<span>Export Backup</span>
-										</button>
-									</div>
-								</div>
-
-								<!-- Search & Filters -->
-								<div class="filters-bar">
-									<div class="filter-group-left">
-										<div class="search-box">
-											<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-											<input type="text" id="catalogSearchInput" class="search-input" placeholder="Search by name, SKU (e.g. ZB-LB-236), or keyword..." oninput="handleSearchFilter()" />
-										</div>
-
-										<select id="catalogCategoryFilter" class="select-filter" onchange="handleSearchFilter()">
-											<option value="all">All Categories</option>
-										</select>
-
-										<select id="catalogStatusFilter" class="select-filter" onchange="handleSearchFilter()">
-											<option value="all">All Statuses</option>
-											<option value="publish">Published</option>
-											<option value="draft">Draft</option>
-										</select>
-									</div>
-
-									<div class="filter-group-right">
-										<select id="catalogSortFilter" class="select-filter" onchange="handleSearchFilter()">
-											<option value="date-desc">Newest First</option>
-											<option value="name-asc">Title: A &rarr; Z</option>
-											<option value="name-desc">Title: Z &rarr; A</option>
-										</select>
-									</div>
-								</div>
-
-								<!-- Products Table -->
-								<div class="table-responsive">
-									<table class="products-table">
-										<thead>
-											<tr>
-												<th>Product</th>
-												<th>SKU</th>
-												<th>Category</th>
-												<th>Status</th>
-												<th>Stock</th>
-												<th style="text-align: right;">Actions</th>
-											</tr>
-										</thead>
-										<tbody id="catalogTableBody">
-											<!-- Populated dynamically -->
-										</tbody>
-									</table>
-								</div>
-
-								<!-- Footer & Pagination -->
-								<div class="panel-footer">
-									<div id="catalogCountText">Showing 1-12 of 34 products</div>
-									<div class="pagination-nav" id="catalogPagination"></div>
-								</div>
-							</section>
 						</div>
 
 						<!-- Right Rail Column (Product-Only Quick Stats & Links) -->
@@ -4252,6 +4182,76 @@
 						</aside>
 
 					</div>
+
+					<!-- Full-Width Products Catalog Table Panel -->
+					<section class="catalog-panel" style="margin-top: 20px;">
+						<div class="panel-header">
+							<div class="panel-title-area">
+								<h2>Product Catalog &amp; Descriptions</h2>
+								<p>Real-time WooCommerce product data from <strong>zakarabags.com</strong></p>
+							</div>
+
+							<div style="display: flex; gap: 8px;">
+								<button class="btn-subtle" onclick="downloadCatalogBackup()">
+									<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+									<span>Export Backup</span>
+								</button>
+							</div>
+						</div>
+
+						<!-- Search & Filters -->
+						<div class="filters-bar">
+							<div class="filter-group-left">
+								<div class="search-box">
+									<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+									<input type="text" id="catalogSearchInput" class="search-input" placeholder="Search by name, SKU (e.g. ZB-LB-236), or keyword..." oninput="handleSearchFilter()" />
+								</div>
+
+								<select id="catalogCategoryFilter" class="select-filter" onchange="handleSearchFilter()">
+									<option value="all">All Categories</option>
+								</select>
+
+								<select id="catalogStatusFilter" class="select-filter" onchange="handleSearchFilter()">
+									<option value="all">All Statuses</option>
+									<option value="publish">Published</option>
+									<option value="draft">Draft</option>
+								</select>
+							</div>
+
+							<div class="filter-group-right">
+								<select id="catalogSortFilter" class="select-filter" onchange="handleSearchFilter()">
+									<option value="date-desc">Newest First</option>
+									<option value="name-asc">Title: A &rarr; Z</option>
+									<option value="name-desc">Title: Z &rarr; A</option>
+								</select>
+							</div>
+						</div>
+
+						<!-- Products Table -->
+						<div class="table-responsive">
+							<table class="products-table">
+								<thead>
+									<tr>
+										<th>Product</th>
+										<th>SKU</th>
+										<th>Category</th>
+										<th>Status</th>
+										<th>Stock</th>
+										<th style="text-align: right;">Actions</th>
+									</tr>
+								</thead>
+								<tbody id="catalogTableBody">
+									<!-- Populated dynamically -->
+								</tbody>
+							</table>
+						</div>
+
+						<!-- Footer & Pagination -->
+						<div class="panel-footer">
+							<div id="catalogCountText">Showing 1-12 of 34 products</div>
+							<div class="pagination-nav" id="catalogPagination"></div>
+						</div>
+					</section>
 				</div><!-- end #sectionProducts -->
 			</main>
 		</div>
